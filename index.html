@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CekLaptop - Checklist Beli Laptop Baru dan Second</title>
+<meta name="description" content="Checklist interaktif sebelum membeli laptop baru maupun second.">
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--text:#172033;--muted:#5d6880;--line:#dde2ee;--accent:#4f46e5;--accent2:#0891b2;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+[data-theme=dark]{--bg:#0d1120;--card:#171d30;--text:#e8ecf7;--muted:#9aa5c0;--line:#2a3350;--accent:#818cf8;--accent2:#22d3ee;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:960px;margin:auto;padding:0 16px}
+header{background:linear-gradient(120deg,#4338ca,#0e7490);color:#fff;padding:36px 0 56px}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+header b{font-size:1.1rem}
+h1{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.2;margin-bottom:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 16px}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:-24px 0 16px}
+.tabs button{flex:1;min-width:130px;font-weight:600;box-shadow:0 4px 14px #0002}
+.tabs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.status{position:sticky;top:8px;z-index:5;box-shadow:0 6px 20px #0002}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.item{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:flex-start}
+.item:first-of-type{margin-top:10px}
+.item label{flex:1;cursor:pointer}
+.item input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.tag{font-size:.72rem;font-weight:700;color:var(--bad);border:1px solid;border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
+.flag{font-size:.8rem;padding:4px 10px}
+.item.fail{color:var(--bad)}
+.item.fail .flag{background:var(--bad);color:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.grid a{display:block;text-decoration:none;color:inherit;margin:0}
+.grid a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.grid strong{color:var(--accent)}
+input[type=number]{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+h2{font-size:1.15rem;margin:22px 0 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+[hidden]{display:none!important}
+.promo{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:22px;padding:36px 20px;margin:24px 0;background:linear-gradient(135deg,#4f1d95,#be185d 55%,#c2410c)}
+.promo::before,.promo::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff1f}
+.promo::before{top:-90px;left:-70px}.promo::after{bottom:-100px;right:-60px}
+.promo>*{position:relative;z-index:1}
+.promo .icon{font-size:3rem}
+.promo h2{font-size:clamp(1.5rem,6vw,2.3rem);line-height:1.2;margin:8px 0}
+.promo .handle{display:inline-block;background:#ffffff2b;border-radius:99px;padding:4px 14px;margin:12px 0;font-weight:700;overflow-wrap:anywhere}
+.promo a{display:inline-block;background:#fff;color:#9d174d;font-weight:800;text-decoration:none;border-radius:12px;padding:13px 24px}
+.about{text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><b>💻 CekLaptop</b><button id="theme">🌓 Tema</button></div>
+  <h1>Periksa dulu, baru bayar.</h1>
+  <p>Checklist interaktif untuk membeli laptop baru maupun second.</p>
+</div></header>
+
+<main class="wrap">
+  <nav class="tabs">
+    <button data-tab="baru">✨ Laptop Baru</button>
+    <button data-tab="second">🔍 Laptop Second</button>
+    <button data-tab="tools">🧰 Alat Cek</button>
+  </nav>
+
+  <section id="check">
+    <div class="card status" aria-live="polite">
+      <div class="row"><strong id="count"></strong><strong id="verdict"></strong></div>
+      <div class="bar"><i id="fill"></i></div>
+      <small>Centang jika lolos. Tekan "Bermasalah" jika ada kerusakan.</small>
+    </div>
+    <div id="list"></div>
+    <div class="actions">
+      <button id="reset">↺ Reset tab ini</button>
+    </div>
+  </section>
+
+  <section id="tools" hidden>
+    <div class="card">
+      <h2 style="margin-top:0">🔋 Kalkulator Kesehatan Baterai</h2>
+      <p>Jalankan <code>powercfg /batteryreport</code> di Command Prompt, lalu isi angkanya.</p>
+      <p><label>Design Capacity (mWh)<input type="number" id="design" min="1"></label></p>
+      <p><label>Full Charge Capacity (mWh)<input type="number" id="full" min="0"></label></p>
+      <p id="health" aria-live="polite"></p>
+    </div>
+    <div id="links"></div>
+  </section>
+  <section class="promo" aria-label="Promosi Cloapedia Service Center">
+    <div class="icon" aria-hidden="true">🛠️💻</div>
+    <h2>Laptop bermasalah?<br>Bawa ke ahlinya!</h2>
+    <p>Ragu dengan kondisi laptop Anda? Konsultasikan dengan <strong>Cloapedia Service Center</strong>.</p>
+    <div class="handle">@cloapediaservicecenter</div><br>
+    <a href="https://www.instagram.com/cloapediaservicecenter/" target="_blank" rel="noopener">📸 Kunjungi Instagram Kami</a>
+  </section>
+  <div class="card about">
+    <strong>Tentang Web Ini</strong>
+    <p>Web CekLaptop dibuat oleh <strong>Cloapedi Digital Group</strong> untuk membantu Anda memeriksa laptop baru maupun second sebelum membeli.</p>
+  </div>
+</main>
+<footer>© 2026 Cloapedi Digital Group<br>Unduh aplikasi hanya dari situs resmi. Minta izin penjual sebelum stress test.</footer>
+
+<script>
+// Awali teks dengan ! untuk menandai poin kritis
+const DATA = {
+ baru: {
+  "Spesifikasi": ["Prosesor dan generasinya sesuai kebutuhan","RAM minimal 8 GB (16 GB lebih aman)","Memakai SSD dengan kapasitas cukup","Layar minimal Full HD (IPS/OLED)","Port dan berat sesuai kebutuhan"],
+  "Keaslian dan garansi": ["!Segel dan dus utuh","!Nomor seri di dus, bodi, dan BIOS sama","!Garansi resmi Indonesia dan statusnya sudah dicek","Lokasi service center mudah dijangkau","Nota pembelian dan kebijakan tukar unit jelas"],
+  "Kondisi unit": ["Charger asli dan kelengkapan sesuai","Bodi mulus dan engsel kokoh","Layar tanpa dead pixel","Keyboard, touchpad, dan port berfungsi","Windows/Office asli dan teraktivasi (jika dijanjikan)"]
+ },
+ second: {
+  "Legalitas dan keamanan": ["!Asal-usul jelas, ada nota atau dus jika memungkinkan","!Tidak ada password BIOS","!Tidak terkunci MDM/Autopilot kantor atau sekolah","!MacBook: Apple ID sudah logout, tanpa Activation Lock"],
+  "Fisik": ["Tidak ada retak atau penyok parah","Engsel kokoh dan tidak berbunyi","Baut lengkap, tidak ada bekas bongkar mencurigakan","!Bodi/touchpad tidak menggembung (baterai aman)","!Tidak ada bekas terkena cairan"],
+  "Layar dan input": ["Tanpa dead pixel, garis, atau bercak","Layar tidak berkedip saat digerakkan","Semua tombol dan lampu keyboard berfungsi","Touchpad dan layar sentuh (jika ada) normal"],
+  "Konektivitas": ["USB, HDMI, audio, dan slot SD berfungsi","Wi-Fi dan Bluetooth tersambung","Webcam, mikrofon, dan speaker normal"],
+  "Baterai dan performa": ["Kesehatan baterai di atas 80%","Charger sesuai dan port pengisian tidak goyang","!Spesifikasi asli cocok dengan iklan","!SSD/HDD sehat (CrystalDiskInfo)","!Tidak hang, restart, atau blue screen saat dites","Suhu dan suara kipas wajar"],
+  "Transaksi": ["Harga sudah dibandingkan dengan pasaran","COD di tempat aman atau pakai rekening bersama","Garansi toko/personal tertulis"]
+ }
+};
+const TOOLS = {
+ "Hardware dan suhu": [["CPU-Z","Prosesor dan RAM","https://www.cpuid.com/softwares/cpu-z.html"],["GPU-Z","Kartu grafis","https://www.techpowerup.com/gpuz/"],["HWiNFO","Detail hardware dan sensor","https://www.hwinfo.com/"],["HWMonitor","Suhu dan voltase","https://www.cpuid.com/softwares/hwmonitor.html"]],
+ "Penyimpanan, RAM, baterai": [["CrystalDiskInfo","Kesehatan SSD/HDD","https://crystalmark.info/en/software/crystaldiskinfo/"],["CrystalDiskMark","Kecepatan SSD/HDD","https://crystalmark.info/en/software/crystaldiskmark/"],["MemTest86","Tes RAM","https://www.memtest86.com/"],["BatteryInfoView","Kondisi baterai","https://www.nirsoft.net/utils/battery_information_view.html"]],
+ "Performa": [["Cinebench","Tes prosesor","https://www.maxon.net/en/downloads/cinebench"],["OCCT","Stress test","https://www.ocbase.com/"],["FurMark","Stress test GPU","https://geeks3d.com/furmark/"],["Prime95","Stress test CPU","https://www.mersenne.org/download/"]],
+ "Tes online": [["Keyboard Tester","Tes tombol","https://keyboard-tester.com/"],["Dead Pixel Test","Tes layar","https://deadpixeltest.org/"],["Webcam Test","Tes kamera","https://webcamtests.com/"],["Mic Test","Tes mikrofon","https://mictests.com/"],["AudioCheck","Tes speaker","https://www.audiocheck.net/"]],
+ "MacBook": [["coconutBattery","Kondisi baterai","https://www.coconut-flavour.com/coconutbattery/"],["Macs Fan Control","Suhu dan kipas","https://crystalidea.com/macs-fan-control"],["Apple Diagnostics","Tes hardware bawaan","https://support.apple.com/102550"]],
+ "Cek garansi": [["Apple","Status garansi","https://checkcoverage.apple.com/"],["ASUS","Status garansi","https://www.asus.com/id/support/warranty-status-inquiry"],["Acer","Dukungan","https://www.acer.com/id-id/support"],["Lenovo","Dukungan","https://pcsupport.lenovo.com/"],["HP","Status garansi","https://support.hp.com/id-id/check-warranty"],["Dell","Dukungan","https://www.dell.com/support"],["MSI","Dukungan","https://www.msi.com/support"]]
+};
+
+const $ = id => document.getElementById(id);
+const load = () => { try { return JSON.parse(localStorage.getItem("ceklaptop")) || {}; } catch { return {}; } };
+const state = load();
+const save = () => { try { localStorage.setItem("ceklaptop", JSON.stringify(state)); } catch {} };
+let tab = "baru";
+
+function render() {
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  $("tools").hidden = tab !== "tools";
+  $("check").hidden = tab === "tools";
+  if (tab === "tools") return;
+  $("list").innerHTML = Object.entries(DATA[tab]).map(([group, items]) =>
+    `<details class="card" open><summary>${group}</summary>` + items.map((raw, i) => {
+      const key = `${tab}|${group}|${i}`, crit = raw.startsWith("!"), text = crit ? raw.slice(1) : raw;
+      return `<div class="item ${state[key] === "fail" ? "fail" : ""}">
+        <input type="checkbox" id="${key}" data-key="${key}" ${state[key] === "ok" ? "checked" : ""}>
+        <label for="${key}">${text}${crit ? '<span class="tag">KRITIS</span>' : ""}</label>
+        <button class="flag" data-fail="${key}" aria-pressed="${state[key] === "fail"}">Bermasalah</button></div>`;
+    }).join("") + "</details>").join("");
+  update();
+}
+
+function update() {
+  let total = 0, ok = 0, fail = 0, crit = 0;
+  for (const [group, items] of Object.entries(DATA[tab])) items.forEach((t, i) => {
+    const v = state[`${tab}|${group}|${i}`];
+    total++;
+    if (v === "ok") ok++;
+    if (v === "fail") { fail++; if (t.startsWith("!")) crit++; }
+  });
+  $("count").textContent = `${ok}/${total} lolos · ${fail} bermasalah`;
+  $("fill").style.width = (ok / total * 100) + "%";
+  const [msg, color] = crit ? ["⛔ Sebaiknya batalkan", "--bad"]
+    : fail ? ["⚠️ Nego harga atau pertimbangkan", "--warn"]
+    : ok === total ? ["✅ Semua poin lolos", "--ok"]
+    : ["⏳ Belum selesai dicek", "--muted"];
+  $("verdict").textContent = msg;
+  $("verdict").style.color = `var(${color})`;
+}
+
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+
+$("list").addEventListener("change", e => {
+  const key = e.target.dataset.key;
+  if (!key) return;
+  state[key] = e.target.checked ? "ok" : "";
+  const item = e.target.closest(".item");
+  item.classList.remove("fail");
+  item.querySelector(".flag").setAttribute("aria-pressed", "false");
+  save(); update();
+});
+
+$("list").addEventListener("click", e => {
+  const key = e.target.dataset.fail;
+  if (!key) return;
+  const failed = state[key] !== "fail";
+  state[key] = failed ? "fail" : "";
+  const item = e.target.closest(".item");
+  item.classList.toggle("fail", failed);
+  item.querySelector("input").checked = false;
+  e.target.setAttribute("aria-pressed", failed);
+  save(); update();
+});
+
+$("reset").onclick = () => {
+  if (!confirm("Hapus semua centang di tab ini?")) return;
+  Object.keys(state).filter(k => k.startsWith(tab + "|")).forEach(k => delete state[k]);
+  save(); render();
+};
+
+function health() {
+  const d = +$("design").value, f = +$("full").value;
+  if (d <= 0 || f <= 0) { $("health").textContent = ""; return; }
+  const p = Math.round(f / d * 100);
+  $("health").innerHTML = `<strong>Kesehatan baterai: ${p}%</strong> — ` +
+    (p >= 80 ? "baik" : p >= 60 ? "sudah menurun, nego harga" : "buruk, siapkan biaya ganti baterai");
+}
+$("design").oninput = $("full").oninput = health;
+
+$("links").innerHTML = Object.entries(TOOLS).map(([group, list]) =>
+  `<h2>${group}</h2><div class="grid">` + list.map(([name, desc, url]) =>
+    `<a class="card" href="${url}" target="_blank" rel="noopener"><strong>${name} ↗</strong><br>${desc}</a>`
+  ).join("") + "</div>").join("");
+
+const setTheme = t => { document.documentElement.dataset.theme = t; state.theme = t; };
+setTheme(state.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("theme").onclick = () => { setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); save(); };
+
+render();
+</script>
+</body>
+</html>
